@@ -630,6 +630,13 @@ img {
     transform: translateX(4px);
 }
 
+/* Hero Links Container */
+.hero-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
 .hero-image {
     position: relative;
     display: flex;
