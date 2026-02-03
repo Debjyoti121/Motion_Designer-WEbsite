@@ -104,6 +104,35 @@ document.querySelectorAll('.work-item').forEach(item => {
 });
 
 // ================================
+// Auto-play Videos on Scroll
+// ================================
+const videoObserverOptions = {
+    threshold: 0.5, // Play when 50% visible
+    rootMargin: '0px'
+};
+
+const videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        const video = entry.target;
+
+        if (entry.isIntersecting) {
+            // Video is visible - play it
+            video.play().catch(() => { });
+            video.closest('.work-item')?.classList.add('playing');
+        } else {
+            // Video is not visible - pause it
+            video.pause();
+            video.closest('.work-item')?.classList.remove('playing');
+        }
+    });
+}, videoObserverOptions);
+
+// Observe all videos in work items
+document.querySelectorAll('.work-item video').forEach(video => {
+    videoObserver.observe(video);
+});
+
+// ================================
 // Parallax Effect for Quote Section
 // ================================
 const quoteSection = document.querySelector('.quote-section');
