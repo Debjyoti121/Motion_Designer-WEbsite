@@ -133,6 +133,35 @@ document.querySelectorAll('.work-item video').forEach(video => {
 });
 
 // ================================
+// Auto-play Showreel on Scroll
+// ================================
+const showreelObserverOptions = {
+    threshold: 0.5, // Play when 50% of the showreel section is visible
+    rootMargin: '0px'
+};
+
+const showreelObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        const video = entry.target.querySelector('video');
+        if (!video) return;
+
+        if (entry.isIntersecting) {
+            // Showreel section is visible - play the video
+            video.play().catch(() => { });
+        } else {
+            // Showreel section is not visible - pause the video
+            video.pause();
+        }
+    });
+}, showreelObserverOptions);
+
+// Observe the showreel player section
+const showreelPlayer = document.querySelector('.showreel-player');
+if (showreelPlayer) {
+    showreelObserver.observe(showreelPlayer);
+}
+
+// ================================
 // Parallax Effect for Quote Section
 // ================================
 const quoteSection = document.querySelector('.quote-section');
